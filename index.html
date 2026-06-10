@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VulTax Store</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #c8facc, #a0e7a0);
+    margin: 0;
+    padding: 0;
+}
+
+/* Background daun */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.ibb.co/7gF7k2H/leaves.png');
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    max-width: 400px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    animation: fadeIn 1s;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* Produk */
+.product {
+    background: #eaffea;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    background: #00c853;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #009624;
+    transform: scale(1.05);
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.payment {
+    margin-top: 15px;
+    background: #f1fff1;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🍃 Link Gusti 🍃</h2>
+
+    <div class="product">
+        <b>Produk: Unchek Premium</b>
+
+        <select id="produk">
+            <option value="Unchek 5K">Rp 5.000</option>
+            <option value="Unchek 10K">Rp 10.000</option>
+            <option value="Unchek 20K">Rp 20.000</option>
+            <option value="Unchek 50K">Rp 50.000</option>
+            <option value="Unchek 100K">Rp 100.000</option>
+        </select>
+    </div>
+
+    <input type="text" id="nama" placeholder="Nama Anda">
+
+    <div class="payment">
+        <b>Pembayaran:</b><br><br>
+        DANA: 08132846492<br>
+        GOPAY: 08132846492
+    </div>
+
+    <button onclick="checkout()">Checkout ke WhatsApp</button>
+</div>
+
+<script>
+function checkout() {
+    var nama = document.getElementById("nama").value;
+    var produk = document.getElementById("produk").value;
+
+    if(nama == "") {
+        alert("Isi nama dulu!");
+        return;
+    }
+
+    var noWa = "6281958988748"; // GANTI NOMOR WA KAMU
+
+    var pesan = "Halo admin, saya ingin order:%0A" +
+                "Nama: " + nama + "%0A" +
+                "Produk: " + produk + "%0A" +
+                "Pembayaran: DANA / GOPAY";
+
+    window.open("https://wa.me/" + noWa + "?text=" + pesan, "_blank");
+}
+</script>
+
+</body>
+</html>
